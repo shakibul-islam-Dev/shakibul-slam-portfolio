@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
-// Styles
 const spring = {
   type: "spring",
   damping: 20,
@@ -37,7 +36,7 @@ export default function Logo() {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setOrder(shuffle(order));
+      setOrder((prev) => shuffle(prev));
     }, 1000);
 
     return () => clearTimeout(timeout);

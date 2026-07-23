@@ -49,7 +49,6 @@
 }
 
 :root {
-  /* ডিফল্ট ব্যাকগ্রাউন্ড কুচকুচে কালো */
   --background: oklch(0 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
@@ -82,23 +81,397 @@
 .dark {
   --background: oklch(0 0 0);
   --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+}
+
+.light {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(0.965 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --border: oklch(0 0 0 / 10%);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --primary: oklch(0.55 0.2 264);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.93 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
 }
 
 @layer base {
   * {
     @apply border-border;
-    /* 'outline-ring/50' এর এরর এড়াতে সরাসরি ভেরিয়েবল ব্যবহার */
     outline-color: var(--ring);
   }
 
   html,
   body {
-    background-color: black !important;
-    color: white;
     @apply bg-background text-foreground;
     min-height: 100vh;
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;
   }
+}
+
+/* Custom cursor glow */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: opacity 0.3s;
+}
+
+/* Tilt card effect */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.tilt-card-inner {
+  transform: translateZ(20px);
+}
+
+/* ==============================
+   SVG Icon Components
+   ============================== */
+
+/* Shared base styles for all icon wrappers */
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 20%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.dark .icon-wrapper {
+  background: #18181b;
+}
+
+.icon-wrapper::before {
+  content: '';
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  animation: rotate-gradient 3s linear infinite;
+  z-index: -2;
+}
+
+.icon-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: white;
+  border-radius: calc(20% - 2px);
+  z-index: -1;
+}
+
+.dark .icon-wrapper::after {
+  background: #18181b;
+}
+
+.icon-logo {
+  transition: transform 0.3s ease;
+}
+
+.icon-wrapper:hover .icon-logo {
+  transform: scale(1.1);
+}
+
+@keyframes rotate-gradient {
+  to { transform: rotate(360deg); }
+}
+
+/* HTML5 */
+.html5-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #E34F26 25%, #F06529 50%, #E34F26 75%, transparent 100%);
+  animation-duration: 3s;
+}
+
+/* CSS3 */
+.css3-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #264de4 25%, #2965f1 50%, #264de4 75%, transparent 100%);
+  animation-duration: 3.5s;
+}
+
+.css3-logo {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.css3-wrapper:hover .css3-logo {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Tailwind */
+.tw-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #06b6d4 25%, #3b82f6 50%, #06b6d4 75%, transparent 100%);
+  animation-duration: 4s;
+}
+
+.tw-logo {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tw-wrapper:hover .tw-logo {
+  animation: tw-wave 1.5s ease-in-out infinite;
+  fill: #3b82f6;
+}
+
+@keyframes tw-wave {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
+}
+
+/* JavaScript */
+.js-wrapper {
+  background: #f5de19;
+  transition: all 0.3s ease;
+}
+
+.js-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #f5de19 25%, #d4bd06 50%, #f5de19 75%, transparent 100%);
+  animation-duration: 3s;
+}
+
+.js-shine-layer {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: skewX(-25deg);
+  left: -100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.js-wrapper:hover .js-shine-layer {
+  animation: js-shine 1s ease-in-out forwards;
+}
+
+.js-logo {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 2;
+}
+
+.js-wrapper:hover .js-logo {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+@keyframes js-shine {
+  0% { left: -100%; opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* React */
+.react-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #61DAFB 25%, #00d8ff 50%, #61DAFB 75%, transparent 100%);
+  animation-duration: 4s;
+}
+
+.react-logo-inner {
+  transition: all 0.3s ease;
+}
+
+.react-wrapper:hover .react-logo-inner {
+  animation: atom-spin 10s linear infinite;
+}
+
+.react-wrapper:hover svg path:first-child {
+  filter: drop-shadow(0 0 5px #61DAFB);
+}
+
+@keyframes atom-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Next.js */
+.next-wrapper {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.next-wrapper::before {
+  width: 160%;
+  height: 160%;
+  background: conic-gradient(from 0deg, #000000 0%, #444444 25%, #000000 50%, #888888 75%, #000000 100%);
+  animation-duration: 6s;
+}
+
+.next-wrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.next-wrapper:hover .icon-logo {
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Node.js */
+.node-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #83cd29 25%, #339933 50%, #83cd29 75%, transparent 100%);
+  animation-duration: 4s;
+}
+
+.node-wrapper:hover .icon-logo {
+  animation: node-heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes node-heartbeat {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(131, 205, 41, 0)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 8px rgba(131, 205, 41, 0.4)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(131, 205, 41, 0)); }
+}
+
+/* Express */
+.ex-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #000000 25%, #444444 50%, #000000 75%, transparent 100%);
+  animation-duration: 5s;
+}
+
+.ex-wrapper:hover .icon-logo {
+  animation: express-shimmer 2s ease-in-out infinite;
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes express-shimmer {
+  0% { opacity: 1; transform: translateX(-10%); }
+  50% { opacity: 0.7; transform: translateX(10%); }
+  100% { opacity: 1; transform: translateX(-10%); }
+}
+
+/* MongoDB */
+.mongo-wrapper {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mongo-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #00684a 25%, #00ed64 50%, #00684a 75%, transparent 100%);
+  animation-duration: 4s;
+}
+
+.mongo-logo {
+  fill: #00684a;
+  transition: all 0.4s ease;
+}
+
+.mongo-wrapper:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 104, 74, 0.15);
+}
+
+.mongo-wrapper:hover .mongo-logo {
+  animation: mongo-glow 2s ease-in-out infinite;
+  fill: #13aa52;
+}
+
+@keyframes mongo-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(0, 104, 74, 0.2)); }
+  50% { filter: drop-shadow(0 0 10px rgba(17, 97, 73, 0.6)); }
+}
+
+/* GitHub */
+.gh-wrapper {
+  transition: all 0.3s ease;
+}
+
+.gh-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #24292e 25%, #6e5494 50%, #24292e 75%, transparent 100%);
+  animation-duration: 4s;
+}
+
+.gh-logo {
+  fill: #24292e;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gh-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gh-wrapper:hover .gh-logo {
+  animation: gh-nod 1s ease-in-out infinite;
+  fill: #000000;
+}
+
+@keyframes gh-nod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-5deg) translateY(-2px); }
+}
+
+/* ==============================
+   HeroAni Orbital Animation
+   ============================== */
+
+@keyframes clock-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counter-rotate {
+  from { transform: rotate(var(--initial-angle-neg)); }
+  to { transform: rotate(calc(var(--initial-angle-neg) - 360deg)); }
+}
+
+@keyframes orbit-pulse {
+  0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 2px transparent); transform: scale(0.9) var(--inner-rotation); }
+  50% { opacity: 1; filter: drop-shadow(0 0 15px currentColor); transform: scale(1.1) var(--inner-rotation); }
+}
+
+.orbit-container {
+  animation: clock-orbit 40s linear infinite;
+}
+
+.star-node {
+  animation: orbit-pulse 5s ease-in-out infinite;
+}
+
+/* TypeScript */
+.ts-wrapper::before {
+  background: conic-gradient(from 0deg, transparent 0%, #3178c6 25%, #235a97 50%, #3178c6 75%, transparent 100%);
+  animation-duration: 3.5s;
+}
+
+.ts-wrapper:hover .icon-logo {
+  filter: drop-shadow(0 0 6px rgba(49, 120, 198, 0.5));
+}
+
+/* ==============================
+   3D Canvas Container
+   ============================== */
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.canvas-container canvas {
+  pointer-events: auto;
+}
+
+/* Animated gradient ring for profile picture */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
 }
