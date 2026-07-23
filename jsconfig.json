@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"],
+      "@components/*": ["./app/Components/*"],
+      "@ReactSvg/*": ["./app/Components/svgfile/*"]
+    }
+  }
+}
